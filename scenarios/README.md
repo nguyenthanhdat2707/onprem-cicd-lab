@@ -12,7 +12,17 @@ pod cho hai chế độ. Falco chart 9.2.2 (Falco 0.45.2) chỉ chạy trên `k8
 nên không quan sát được controller. Evidence nằm ở `evidence/` (không commit).
 NetworkPolicy và Falco hiện vẫn đang bật trên lab.
 
-S01 và S02 chưa chạy. Mọi lệnh `kubectl` phải dùng context của lab
+| Kịch bản | Baseline | Hardened |
+| --- | --- | --- |
+| S01 (N=1) | pipeline 72 pass dù có secret giả | pipeline 71 fail, `secret findings: 1` |
+| S02 (N=3) | image chưa ký được nhận và chạy (b1–b3) | chưa ký bị từ chối `no signatures found`, đã ký chạy (h1–h3) |
+
+S02 hardened dùng Kyverno 1.20.0, xác minh được chữ ký Cosign v3 của pipeline 70
+(digest `sha256:c7ff0300…3686`). Thử khóa khác: bị từ chối
+(`evidence/S02/wrong-key`, dry-run). Pipeline 67 còn cho thấy gate quét image
+chặn 10 lỗ hổng HIGH. Argo CD chưa triển khai, đường GitOps chưa kiểm chứng.
+
+Mọi lệnh `kubectl` phải dùng context của lab
 (`https://10.20.0.15:6443`), không dùng context EKS mặc định. Đặt `CTX=<tên>`.
 
 ## Thứ tự

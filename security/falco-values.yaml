@@ -1,0 +1,23 @@
+# S06 hardened state. Check keys with `helm show values falcosecurity/falco` before install.
+driver:
+  kind: modern_ebpf
+tty: true
+falco:
+  json_output: true
+  json_include_output_property: true
+resources:
+  requests: {cpu: 50m, memory: 128Mi}
+  limits: {cpu: 500m, memory: 512Mi}
+customRules:
+  demo-rules.yaml: |-
+    - rule: Lab shell in demo-app
+      desc: A shell started inside a demo-app container
+      condition: >
+        spawned_process and container
+        and k8s.ns.name = "demo-app"
+        and proc.name in (sh, ash, bash)
+      output: >
+        Shell in demo-app (ns=%k8s.ns.name pod=%k8s.pod.name
+        container=%container.id cmd=%proc.cmdline)
+      priority: WARNING
+      tags: [lab, S06]

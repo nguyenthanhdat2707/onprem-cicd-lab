@@ -15,3 +15,6 @@ reports/
 *.pem
 kubeconfig
 admin.conf
+
+# Scenario output; review before committing any of it
+evidence/

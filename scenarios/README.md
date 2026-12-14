@@ -1,6 +1,18 @@
 # Runbook kịch bản lõi (hạn 3 ngày, từ 14/12/2026)
 
-Chưa chạy trên lab. Mọi lệnh `kubectl` phải dùng context của lab
+## Kết quả ngày 14/12/2026 (N=3 mỗi chế độ)
+
+| Kịch bản | Baseline | Hardened |
+| --- | --- | --- |
+| S05 | api và decoy đều trả 200 (b1–b3) | api 200, decoy timeout (h1–h3) |
+| S06 | lệnh shell chạy, chưa có sensor | 1 alert đúng pod mỗi lần, trễ 0,215–0,229 s, probe hợp lệ 0 alert (h1–h3) |
+
+Điều kiện: image digest `sha256:7bdaa25d…c041` (pipeline 59, **chưa ký**), cùng
+pod cho hai chế độ. Falco chart 9.2.2 (Falco 0.45.2) chỉ chạy trên `k8s-worker`,
+nên không quan sát được controller. Evidence nằm ở `evidence/` (không commit).
+NetworkPolicy và Falco hiện vẫn đang bật trên lab.
+
+S01 và S02 chưa chạy. Mọi lệnh `kubectl` phải dùng context của lab
 (`https://10.20.0.15:6443`), không dùng context EKS mặc định. Đặt `CTX=<tên>`.
 
 ## Thứ tự
